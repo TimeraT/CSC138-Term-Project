@@ -66,10 +66,24 @@ Polymorphism is demonstrated through virtual functions and function overriding. 
 
 The program uses an enum class called MenuChoice to represent the different menu options. This makes the menu choices easier to organize and understand.
 
-### 7. Team Members 
+### 7. Team Members and Responsibilities
 
-- Andre Bowman – Team member. 
-- Antonio Mitchell – Team member. 
-- Timera Trapp – Head Team member. 
+**Timera Trapp – Head Team Member**
+- Helped organize the project and keep the team on track.
+- Assisted with developing and improving the C++ program.
+- Helped organize the GitHub repository and project files.
+- Contributed to the written report and final presentation.
+
+**Andre Bowman – Team Member**
+- Assisted with reviewing the project and its requirements.
+- Contributed ideas for improving the subscription tracker.
+- Helped review the program's features and functionality.
+
+**Antonio Mitchell – Team Member**
+- Assisted with reviewing and testing the program.
+- Helped identify areas that needed improvement.
+- Contributed to the final project preparation and demonstration.
+
+
 
 
