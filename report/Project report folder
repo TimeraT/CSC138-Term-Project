@@ -1,89 +1,208 @@
-# Monthly Subscription Tracker
-## CSC138 Term Project
+Monthly Subscription Tracker 
 
-### 1. Introduction
-The Monthly Subscription Tracker is a C++ program designed to help users organize and manage their subscriptions. It allows users to keep track of monthly and annual subscription costs, view their expenses, and calculate their total monthly and yearly spending. The goal of this project is to make managing subscriptions easier and help users understand how much money they spend on recurring services.
+CSC138 Term Project – Team 2 
 
-### 2. Project Objectives
-- Organize monthly and annual subscriptions.
-- Keep track of subscription names, costs, and billing dates.
-- Calculate monthly and yearly subscription expenses.
-- Allow users to add, view, and remove subscriptions.
-- Practice programming concepts learned in CSC138.
-- Use object-oriented programming to organize the program.
+1. Introduction 
 
-### 3. Program Description
-The Monthly Subscription Tracker allows users to manage their subscriptions through a menu. When the program starts, users can choose to add a subscription, view all subscriptions, view their monthly and yearly totals, remove a subscription, or exit the program.
+The Monthly Subscription Tracker is a C++ program designed to help users organize and manage their subscriptions. It allows users to keep track of monthly and annual subscription costs, view their expenses, and calculate their total monthly and yearly spending. The goal of this project is to make managing subscriptions easier and help users understand how much money they spend on recurring services. 
 
-When adding a subscription, users enter its name, choose whether it is monthly or annual, enter the cost, and provide a billing date. The program stores this information and uses it to calculate expenses.
+2. Project Objectives 
 
-The program also includes input validation to prevent incorrect entries, such as invalid menu choices, empty subscription names, and negative subscription costs.
+Organize monthly and annual subscriptions. 
+Keep track of subscription names, costs, and billing dates. 
+Calculate monthly and yearly subscription expenses. 
+Allow users to add, view, and remove subscriptions. 
+Practice programming concepts learned in CSC138. 
+Use object-oriented programming to organize the program. 
+Apply inheritance and polymorphism to manage different subscription types. 
+Include input validation to improve program reliability. 
+3. Program Description 
 
-### 4. Programming Language
-The programming language used for this project is C++. The program uses classes, functions, vectors, loops, conditional statements, and object-oriented programming concepts.
+The Monthly Subscription Tracker allows users to manage their subscriptions through a menu. When the program starts, users can choose to add a subscription, view all subscriptions, view their monthly and yearly totals, remove a subscription, or exit the program. 
 
-### 5. Classes and Member Functions
+When adding a subscription, users enter its name, choose whether it is monthly or annual, enter the cost, and provide a billing date. The program stores this information and uses it to calculate expenses. 
 
-**Subscription Class**
+The program also includes input validation to prevent incorrect entries, such as invalid menu choices, empty subscription names, and negative subscription costs. 
 
-The Subscription class is the parent class. It stores the subscription name and billing date. It also contains virtual functions that allow different subscription types to calculate and display their costs.
+The program uses a vector to store subscription objects and allows the different subscription types to be handled through inheritance and polymorphism. 
 
-**MonthlySubscription Class**
+4. Programming Language 
 
-The MonthlySubscription class inherits from the Subscription class. It stores the monthly subscription cost and overrides virtual functions to return the monthly cost and billing information.
+The programming language used for this project is C++. The program uses classes, functions, vectors, loops, conditional statements, and object-oriented programming concepts. 
 
-**AnnualSubscription Class**
+The project uses C++17 to compile and run the program. It also demonstrates inheritance, encapsulation, polymorphism, virtual functions, function overriding, and enumerations. 
 
-The AnnualSubscription class also inherits from the Subscription class. It stores the annual subscription cost and overrides virtual functions to calculate the monthly equivalent and return the annual billing information.
+5. Classes and Member Functions 
 
-**SubscriptionTracker Class**
+5.1 Subscription Class 
 
-The SubscriptionTracker class manages the program. It allows users to add subscriptions, view subscriptions, calculate expenses, remove subscriptions, and navigate the program menu.
+The Subscription class is the parent class. It stores shared subscription information, including the subscription name and billing date. It also contains virtual functions that allow different subscription types to calculate and display their costs. 
 
-### 6. Programming Concepts Demonstrated (Modules 1–6)
+Member Functions: 
 
-**Module 1: Basic Programming Concepts**
+Subscription() – Constructor that initializes subscription information using the provided parameters. 
+GetName() – Takes no parameters and returns a string containing the subscription name. 
+GetMonthlyCost() – Takes no parameters and returns a double representing the monthly equivalent cost. 
+GetBillingCost() – Takes no parameters and returns a double representing the actual billing amount. 
+GetBillingType() – Takes no parameters and returns a string identifying the billing type. 
+Expected Input and Output: 
 
-The program uses variables, data types, input, output, and mathematical calculations to manage subscription information.
+The constructor receives the subscription name, cost, and billing date. The getter functions return the appropriate subscription information. For example, a subscription named Netflix would return "Netflix" when GetName() is called. 
 
-**Module 2: Control Structures**
+5.2 MonthlySubscription Class 
 
-The program uses loops, conditional statements, and switch statements to control the menu and allow users to select different options.
+The MonthlySubscription class inherits from the Subscription class. It stores the monthly subscription cost and overrides virtual functions to return the monthly cost and billing information. 
 
-**Module 3: Functions and Data Organization**
+Member Functions: 
 
-The program uses functions to organize tasks such as adding subscriptions, displaying information, calculating totals, and removing subscriptions. It also uses vectors to store multiple subscriptions.
+MonthlySubscription() – Constructor that accepts the subscription name, monthly cost, and billing date. 
+GetMonthlyCost() – Takes no parameters and returns a double representing the monthly charge. 
+GetBillingCost() – Takes no parameters and returns a double representing the amount charged each month. 
+GetBillingType() – Takes no parameters and returns a string identifying the subscription as "Monthly". 
+Expected Input and Output: 
 
-**Module 4: Inheritance**
+The constructor receives information for a monthly subscription. For example, entering Netflix with a monthly cost of $15.00 returns a monthly cost of $15.00 and a billing type of "Monthly". 
 
-Inheritance is demonstrated through the MonthlySubscription and AnnualSubscription classes. Both classes inherit information and functions from the parent Subscription class.
+5.3 AnnualSubscription Class 
 
-**Module 5: Polymorphism**
+The AnnualSubscription class also inherits from the Subscription class. It stores the annual subscription cost and overrides virtual functions to calculate the monthly equivalent and return the annual billing information. 
 
-Polymorphism is demonstrated through virtual functions and function overriding. The MonthlySubscription and AnnualSubscription classes use their own versions of functions such as GetMonthlyCost(), GetBillingCost(), and GetBillingType(). This allows the program to handle different subscription types through the same base class.
+Member Functions: 
 
-**Module 6: Enumerations**
+AnnualSubscription() – Constructor that accepts the subscription name, annual cost, and billing date. 
+GetMonthlyCost() – Takes no parameters and returns a double calculated by dividing the annual cost by 12. 
+GetBillingCost() – Takes no parameters and returns a double representing the full annual billing amount. 
+GetBillingType() – Takes no parameters and returns a string identifying the subscription as "Annual". 
+Expected Input and Output: 
 
-The program uses an enum class called MenuChoice to represent the different menu options. This makes the menu choices easier to organize and understand.
+The constructor receives information for an annual subscription. For example, an annual subscription costing $120.00 returns an annual billing cost of $120.00 and a monthly equivalent of $10.00. 
 
-### 7. Team Members and Responsibilities
+5.4 SubscriptionTracker Class 
 
-**Timera Trapp – Head Team Member**
-- Helped organize the project and keep the team on track.
-- Assisted with developing and improving the C++ program.
-- Helped organize the GitHub repository and project files.
-- Contributed to the written report and final presentation.
+The SubscriptionTracker class manages the program. It allows users to add subscriptions, view subscriptions, calculate expenses, remove subscriptions, and navigate the program menu. 
 
-**Andre Bowman – Team Member**
-- Assisted with reviewing the project and its requirements.
-- Contributed ideas for improving the subscription tracker.
-- Helped review the program's features and functionality.
+Member Functions: 
 
-**Antonio Mitchell – Team Member**
-- Assisted with reviewing and testing the program.
-- Helped identify areas that needed improvement.
-- Contributed to the final project preparation and demonstration.
+AddSubscription() – Takes no parameters and returns void. It collects subscription information from the user and adds a new subscription to the collection. 
+ViewSubscriptions() – Takes no parameters and returns void. It displays all saved subscriptions and their information. 
+CalculateMonthlyTotal() – Takes no parameters and returns a double representing the combined monthly subscription expenses. 
+DisplayYearlyTotal() – Takes no parameters and returns void. It displays the total yearly subscription expenses. 
+RemoveSubscription() – Takes no parameters and returns void. It allows the user to select and remove a subscription. 
+Run() – Takes no parameters and returns void. It runs the main program menu and allows users to access the available features. 
+Expected Input and Output: 
 
+The SubscriptionTracker class receives information through the program menu. Users can add subscriptions, view their information, calculate expenses, and remove subscriptions. For example, if a user adds a $15 monthly subscription and a $120 annual subscription, the monthly equivalent total is $25.00. 
 
+5.5 MenuChoice Enumeration 
 
+The program also uses an enum class called MenuChoice to represent the different menu options. It organizes the available actions, such as adding, viewing, removing subscriptions, and exiting the program. This makes the menu easier to understand and manage. 
 
+6. Programming Concepts Demonstrated (Modules 1–6) 
+
+Module 1: Objects 
+
+The program uses classes and objects to represent individual subscriptions. Each subscription object contains information such as its name, cost, and billing date. Objects allow the program to organize subscription information and perform operations on individual subscriptions. 
+
+Module 2: Mutability 
+
+Mutability is demonstrated through the ability to change the subscription collection. Users can add new subscriptions and remove existing ones. These operations modify the information stored in the program. 
+
+Module 3: Encapsulation 
+
+Encapsulation is demonstrated by keeping subscription data protected within classes and controlling access through public member functions. Getter functions allow the program to retrieve information without directly accessing private data members. 
+
+Module 4: Inheritance 
+
+Inheritance is demonstrated through the MonthlySubscription and AnnualSubscription classes. Both classes inherit information and functions from the parent Subscription class. This reduces repeated code and allows shared subscription information to be organized in one place. 
+
+Module 5: Polymorphism 
+
+Polymorphism is demonstrated through virtual functions and function overriding. The MonthlySubscription and AnnualSubscription classes use their own versions of functions such as GetMonthlyCost(), GetBillingCost(), and GetBillingType(). This allows the program to handle different subscription types through the same base class. 
+
+Module 6: Enumerations 
+
+The program uses an enum class called MenuChoice to represent the different menu options. This makes the menu choices easier to organize and understand while helping prevent the use of unrelated values for menu selections. 
+
+7. Team Members and Responsibilities 
+
+Timera Trapp – Head Team Member 
+
+Helped organize the project and keep the team on track. 
+Assisted with developing and improving the C++ program. 
+Helped organize the GitHub repository and project files. 
+Contributed to the written report and final presentation. 
+Helped review the project requirements and prepare the final demonstration. 
+Andre Bowman – Team Member 
+
+Assisted with reviewing the project and its requirements. 
+Contributed ideas for improving the subscription tracker. 
+Helped review the program's features and functionality. 
+Antonio Mitchell – Team Member 
+
+Assisted with reviewing and testing the program. 
+Helped identify areas that needed improvement. 
+Contributed to the final project preparation and demonstration. 
+8. Testing and Expected Results 
+
+The program was designed to handle both monthly and annual subscriptions. Testing helps confirm that subscriptions can be added, displayed, calculated, and removed correctly. 
+
+Test Case 1: Adding a Monthly Subscription 
+
+Input: 
+
+Subscription Name: Netflix 
+Billing Type: Monthly 
+Monthly Cost: $15.00 
+Billing Date: 12/15/2026 
+Expected Results: 
+
+Netflix is successfully added. 
+The billing type displays as Monthly. 
+The monthly cost displays as $15.00. 
+Test Case 2: Adding an Annual Subscription 
+
+Input: 
+
+Subscription Name: Amazon Prime 
+Billing Type: Annual 
+Annual Cost: $120.00 
+Billing Date: 12/20/2026 
+Expected Results: 
+
+Amazon Prime is successfully added. 
+The billing type displays as Annual. 
+The annual billing amount displays as $120.00. 
+The monthly equivalent displays as $10.00. 
+Test Case 3: Calculating Subscription Expenses 
+
+Input: 
+
+Netflix: $15.00 monthly. 
+Amazon Prime: $120.00 annually. 
+Expected Results: 
+
+Monthly expense total: $25.00. 
+Yearly expense total: $300.00. 
+Test Case 4: Removing a Subscription 
+
+Input: 
+
+Select the Remove Subscription option. 
+Select Netflix from the subscription list. 
+Expected Results: 
+
+Netflix is successfully removed. 
+Amazon Prime remains in the subscription list. 
+Monthly expense total becomes $10.00. 
+Yearly expense total becomes $120.00. 
+These test cases provide examples of the expected program behavior and can be used to check whether the main features work correctly. The inputs should be adjusted to match the exact prompts and menu choices in the completed program. 
+
+9. Conclusion 
+
+The Monthly Subscription Tracker project provided an opportunity to apply the programming concepts learned throughout CSC138. By developing this program, the team gained experience working with C++ classes, objects, inheritance, polymorphism, encapsulation, and enumerations. 
+
+The project also demonstrated how programming can be used to solve everyday problems by helping users organize subscriptions and understand their recurring expenses. Throughout development, the team worked on improving the program, reviewing its functionality, testing its features, and organizing the final project files. 
+
+Overall, this project strengthened our understanding of object-oriented programming and the importance of teamwork, problem-solving, and program testing. The completed Monthly Subscription Tracker demonstrates how the concepts learned in this course can be combined to create a useful and organized application. 
+
+ 
